@@ -1,6 +1,5 @@
 import pandas as pd
 import numpy as np
-import matplotlib.pyplot as plt
 
 def load_and_clean_data(file_path):
     """
@@ -40,9 +39,9 @@ def load_and_clean_data(file_path):
     # Step 5: Apply filters for meaningful sample
     print("\nStep 5: Applying filters...")
 
-    # Filter 1: Minimum games played (at least 20 games)
-    df_filtered = df_deduplicated[df_deduplicated['G'] >= 20].copy()
-    print(f"After games filter (G >= 20): {len(df_filtered)} players")
+    # Filter 1: Minimum games played (at least 41 games - 50% of NBA season)
+    df_filtered = df_deduplicated[df_deduplicated['G'] >= 41].copy()
+    print(f"After games filter (G >= 41): {len(df_filtered)} players")
 
     # Filter 2: Minimum minutes per game (at least 20 MPG)
     df_filtered['MPG'] = df_filtered['MP'] / df_filtered['G']
@@ -99,78 +98,7 @@ if __name__ == "__main__":
     cleaned_data.to_csv("data/cleaned-24-25-advanced-stats.csv", index=False)
     print("\nCleaned data saved to 'data/cleaned-24-25-advanced-stats.csv'")
 
-    # Display first few rows
-    print("\nFirst 5 rows of cleaned data:")
-    print(cleaned_data.head())
-
-    # Display basic statistics
-    print("\nBasic Descriptive Statistics for key features:")
-    key_stats = ['G','MPG', 'PER', 'TS%', 'OWS', 'DWS']
-    stats_df = cleaned_data[key_stats].describe()
-    # Round statistics to 3 decimal places
-    stats_df = stats_df.round(3)
-    print(stats_df)
-
-    # Group comparison: All-Stars vs Non All-Stars
-    print("\n" + "="*50)
-    print("ALL-STAR vs NON ALL-STAR COMPARISON")
-    print("="*50)
-
-    all_stars = cleaned_data[cleaned_data['All_Star'] == 1]
-    non_all_stars = cleaned_data[cleaned_data['All_Star'] == 0]
-
-    print(f"\nAll-Stars: {len(all_stars)} players")
-    print(f"Non All-Stars: {len(non_all_stars)} players")
-
-    print("\nALL-STARS Statistics:")
-    all_star_stats = all_stars[key_stats].describe().round(3)
-    print(all_star_stats)
-
-    print("\nNON ALL-STARS Statistics:")
-    non_all_star_stats = non_all_stars[key_stats].describe().round(3)
-    print(non_all_star_stats)
-
-    print("\nCOMPARISON TABLE (All-Stars vs Non All-Stars):")
-    mean_diff = (all_stars[key_stats].mean() - non_all_stars[key_stats].mean()).round(3)
-    pct_diff = ((all_stars[key_stats].mean() - non_all_stars[key_stats].mean()) / non_all_stars[key_stats].mean() * 100).round(1)
-
-    comparison_df = pd.DataFrame({
-        'Raw_Difference': mean_diff,
-        'Percent_Difference': pct_diff.astype(str) + '%'
-    })
-    print(comparison_df)
-    
-    # Distribution plots for key statistics
-    print("\nGenerating distribution plots...")
-    
-    # Create graphs folder if it doesn't exist
-    import os
-    os.makedirs('graphs', exist_ok=True)
-    
-    fig, axes = plt.subplots(2, 3, figsize=(15, 10))
-    fig.suptitle('Distribution of Key Statistics', fontsize=16)
-    
-    for i, stat in enumerate(key_stats):
-        row = i // 3
-        col = i % 3
-        
-        # Create histogram
-        axes[row, col].hist(cleaned_data[stat], bins=20, alpha=0.7, color='skyblue', edgecolor='black')
-        
-        # Add vertical lines for mean and median
-        mean_val = cleaned_data[stat].mean()
-        median_val = cleaned_data[stat].median()
-        
-        axes[row, col].axvline(mean_val, color='red', linestyle='--', linewidth=2, label=f'Mean: {mean_val:.2f}')
-        axes[row, col].axvline(median_val, color='orange', linestyle='-', linewidth=2, label=f'Median: {median_val:.2f}')
-        
-        axes[row, col].set_title(f'{stat} Distribution')
-        axes[row, col].set_xlabel(stat)
-        axes[row, col].set_ylabel('Frequency')
-        axes[row, col].legend()
-        axes[row, col].grid(True, alpha=0.3)
-    
-    plt.tight_layout()
-    plt.savefig('graphs/distribution_plots.png', dpi=300, bbox_inches='tight')
-    plt.show()
-    print("Distribution plots saved as 'graphs/distribution_plots.png'")
+    print("\nData cleaning completed successfully!")
+    print(f"Final dataset: {cleaned_data.shape[0]} players, {cleaned_data.shape[1]} features")
+    print(f"All-Stars: {cleaned_data['All_Star'].sum()} ({cleaned_data['All_Star'].mean():.1%})")
+    print("\nRun 'python exploratory_analysis.py' for detailed EDA")

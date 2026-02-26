@@ -1,5 +1,6 @@
 import pandas as pd
 import numpy as np
+import argparse
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
@@ -24,7 +25,7 @@ def train_logistic_regression(data, features=None, test_size=0.25, random_state=
     """
 
     if features is None:
-        features = ['G', 'MPG', 'PER', 'TS%', 'OWS', 'DWS']
+        features = ['G', 'MPG', 'PER', 'OWS', 'DWS']
 
     # Prepare data
     X = data[features]
@@ -138,17 +139,26 @@ def plot_model_results(results):
 
 
 if __name__ == "__main__":
+    # Parse command line arguments
+    parser = argparse.ArgumentParser(description='Train logistic regression model for All-Star prediction')
+    parser.add_argument('--features', nargs='+', 
+                        help='Features to use (e.g., --features G MPG PER OWS DWS)')
+    args = parser.parse_args()
+    
     # Load cleaned data
     data = pd.read_csv("data/cleaned-24-25-advanced-stats.csv")
     print(f"Loaded {len(data)} players")
-    print(
-        f"All-Stars: {data['All_Star'].sum()} ({data['All_Star'].mean():.1%})")
-
-    # Train model
-    results = train_logistic_regression(data)
-
+    print(f"All-Stars: {data['All_Star'].sum()} ({data['All_Star'].mean():.1%})")
+    
+    # Train model with specified or default features
+    if args.features:
+        print(f"\nUsing custom features: {args.features}")
+        results = train_logistic_regression(data, features=args.features)
+    else:
+        results = train_logistic_regression(data)
+    
     # Print summary
     print_model_summary(results)
-
+    
     # Plot results
     plot_model_results(results)

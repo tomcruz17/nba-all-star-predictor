@@ -80,7 +80,7 @@ def perform_eda(data, features=None):
     
     plt.tight_layout()
     plt.savefig('graphs/eda_boxplot_comparison.png', dpi=300, bbox_inches='tight')
-    plt.show()
+    plt.show(block=False)
     
     print("Box plots saved as 'graphs/eda_boxplot_comparison.png'")
 

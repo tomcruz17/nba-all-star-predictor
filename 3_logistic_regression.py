@@ -25,7 +25,7 @@ def train_logistic_regression(data, features=None, test_size=0.25, random_state=
     """
 
     if features is None:
-        features = ['G', 'MPG', 'PER', 'OWS', 'DWS']
+        features = ['PER', 'MPG', 'DWS', 'OWS']
 
     # Prepare data
     X = data[features]
@@ -131,11 +131,15 @@ def plot_model_results(results):
     axes[1].grid(True, alpha=0.3)
 
     plt.tight_layout()
-    plt.savefig('graphs/logistic_regression_results.png',
-                dpi=300, bbox_inches='tight')
-    plt.show()
+    
+    # Create filename with sorted features
+    features_str = '_'.join(sorted(results['features']))
+    filename = f'graphs/logistic_regression_results_{features_str}.png'
+    
+    plt.savefig(filename, dpi=300, bbox_inches='tight')
+    plt.show(block=False)
 
-    print("\nVisualization saved as 'graphs/logistic_regression_results.png'")
+    print(f"\nVisualization saved as '{filename}'")
 
 
 if __name__ == "__main__":
@@ -162,3 +166,6 @@ if __name__ == "__main__":
     
     # Plot results
     plot_model_results(results)
+    
+    # Keep plots open
+    plt.show()

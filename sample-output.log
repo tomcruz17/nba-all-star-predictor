@@ -1,0 +1,143 @@
+Step 1: Loading CSV data...
+Original dataset shape: (736, 30)
+
+Step 2: Column names in dataset:
+['Rk', 'Player', 'Age', 'Team', 'Pos', 'G', 'GS', 'MP', 'PER', 'TS%', '3PAr', 'FTr', 'ORB%', 'DRB%', 'TRB%', 'AST%', 'STL%', 'BLK%', 'TOV%', 'USG%', 'OWS', 'DWS', 'WS', 'WS/48', 'OBPM', 'DBPM', 'BPM', 'VORP', 'Awards', 'Player-additional']
+
+Step 3: Creating All-Star flag...
+All-Stars identified: 26
+
+Step 4: Handling duplicate players...
+Total rows before deduplication: 736
+Rows after deduplication: 569
+
+Step 5: Applying filters...
+After games filter (G >= 41): 341 players
+After minutes filter (MPG >= 20): 227 players
+
+Step 6: Selecting features...
+
+Step 7: Handling missing values...
+Missing values per column:
+Player      0
+MP          0
+G           0
+MPG         0
+PER         0
+TS%         0
+OWS         0
+DWS         0
+All_Star    0
+dtype: int64
+
+Step 7.5: Formatting data types...
+
+Step 8: Final dataset summary:
+Final dataset shape: (227, 9)
+All-Stars in final dataset: 26
+Non All-Stars: 201
+All-Star percentage: 11.45%
+
+Cleaned data saved to 'data/cleaned-24-25-advanced-stats.csv'
+
+Data cleaning completed successfully!
+Final dataset: 227 players, 9 features
+All-Stars: 26 (11.5%)
+
+Run 'python exploratory_analysis.py' for detailed EDA
+Loaded cleaned data successfully
+Adding GS (Games Started) from raw data...
+Updated cleaned data with GS column
+============================================================
+EXPLORATORY DATA ANALYSIS - NBA ALL-STAR PREDICTION
+============================================================
+
+Dataset Overview:
+Total players: 227
+All-Stars: 26 (11.5%)
+Non All-Stars: 201 (88.5%)
+
+Feature Statistics Comparison:
+----------------------------------------
+     G: AS= 68.73, Non-AS= 65.65, Diff= +3.08 ( +4.7%)
+   MPG: AS= 34.07, Non-AS= 27.55, Diff= +6.52 (+23.7%)
+   PER: AS= 22.20, Non-AS= 14.33, Diff= +7.87 (+54.9%)
+   TS%: AS=  0.60, Non-AS=  0.58, Diff= +0.02 ( +4.2%)
+   OWS: AS=  5.13, Non-AS=  1.96, Diff= +3.18 (+162.3%)
+   DWS: AS=  3.01, Non-AS=  1.73, Diff= +1.28 (+73.8%)
+
+Generating box plots for 6 features...
+Box plots saved as 'graphs/eda_boxplot_comparison.png'
+Loaded 227 players
+All-Stars: 26 (11.5%)
+============================================================
+LOGISTIC REGRESSION MODEL - ALL-STAR PREDICTION
+============================================================
+
+Features used: PER, MPG, DWS, OWS
+Training samples: 170 (All-Stars: 19, Non All-Stars: 151)
+Testing samples: 57 (All-Stars: 7, Non All-Stars: 50)
+
+Model Performance:
+  Training Accuracy: 0.918
+  Testing Accuracy:  0.947
+  ROC AUC Score:     0.980
+
+Classification Report:
+              precision    recall  f1-score   support
+
+Non All-Star       0.98      0.96      0.97        50
+    All-Star       0.75      0.86      0.80         7
+
+    accuracy                           0.95        57
+   macro avg       0.86      0.91      0.88        57
+weighted avg       0.95      0.95      0.95        57
+
+
+Confusion Matrix:
+[[48  2]
+ [ 1  6]]
+  TN: 48, FP: 2
+  FN: 1, TP: 6
+
+Feature Coefficients:
+Feature  Coefficient
+    PER     1.356300
+    MPG     1.246251
+    DWS     0.613926
+    OWS     0.304211
+
+Visualization saved as 'graphs/logistic_regression_results_DWS_MPG_OWS_PER.png'
+======================================================================
+NBA ALL-STAR PREDICTION - FULL PIPELINE
+======================================================================
+
+======================================================================
+Running: Step 1: Data Cleaning
+======================================================================
+
+
+✓ Step 1: Data Cleaning completed successfully
+
+======================================================================
+Running: Step 2: Exploratory Data Analysis
+======================================================================
+
+
+✓ Step 2: Exploratory Data Analysis completed successfully
+
+======================================================================
+Running: Step 3: Logistic Regression Model
+======================================================================
+
+
+✓ Step 3: Logistic Regression Model completed successfully
+
+======================================================================
+✓ ALL STEPS COMPLETED SUCCESSFULLY!
+======================================================================
+
+Generated outputs:
+  - data/cleaned-24-25-advanced-stats.csv
+  - graphs/eda_boxplot_comparison.png
+  - graphs/logistic_regression_results_*.png

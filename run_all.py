@@ -49,7 +49,7 @@ def main():
     print("\nGenerated outputs:")
     print("  - data/cleaned-24-25-advanced-stats.csv")
     print("  - graphs/eda_boxplot_comparison.png")
-    print("  - graphs/logistic_regression_results.png")
+    print("  - graphs/logistic_regression_results_*.png")
 
 if __name__ == "__main__":
     main()

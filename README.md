@@ -24,6 +24,8 @@ This will:
 
 This project creates a logistic regression model to predict if an NBA player is likely to be an All-Star based on advanced statistics from the 2024-25 season.
 
+**Data Source:** https://www.basketball-reference.com/leagues/NBA_2025_advanced.html
+
 **Current Status:** ✅ Data cleaning, EDA, and logistic regression model completed
 
 ## Setup Instructions
@@ -51,6 +53,8 @@ pip install -r requirements.txt
 
 ### 3. Verify Data Structure
 Your data file should be located at: `data/raw-nba-24-25-advanced-stats.csv`
+
+**Data Source:** https://www.basketball-reference.com/leagues/NBA_2025_advanced.html
 
 ## Running the Project
 
